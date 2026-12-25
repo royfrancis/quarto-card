@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - img
+
+website:
+  title: quarto-card
+  site-url: "https://royfrancis.github.io/quarto-card/"
+  description: "A Quarto extension to add Bootstrap-style cards to HTML, RevealJS, Typst and Word documents"
+  navbar:
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: usage.qmd
+        text: Usage
+        aria-label: Usage
+      - href: revealjs.qmd
+        text: Presentation
+        aria-label: Presentation
+      - href: playground.qmd
+        text: Playground
+        aria-label: Playground
+      - text: Test
+        aria-label: Test
+        menu:
+          - href: test.qmd
+            text: "HTML"
+          - href: test-theme.qmd
+            text: "HTML, another theme"
+          - href: test-no-theme.qmd
+            text: "HTML, no theme"
+          - href: test-revealjs.qmd
+            text: "RevealJS"
+          - href: test-typst.pdf
+            text: "Typst (PDF)"
+          - href: test-docx.docx
+            text: "Word (docx)"
+          - href: test-errors.qmd
+            text: "Errors"
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-card
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

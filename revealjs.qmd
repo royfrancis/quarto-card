@@ -1,0 +1,45 @@
+---
+title: Presentation
+format: revealjs
+card:
+  - intro:
+      - header: Header
+        title: Card title
+        body: A card with a **markdown** body.
+        footer: Footer
+      - title: Outline
+        body: Only the border is colored.
+        variant: primary
+        outline: true
+      - title: Filled
+        body: The whole card is colored.
+        variant: primary
+  - image:
+      columns: 2
+      cards:
+        - title: Image on top
+          image: img/ocean.png
+          image-alt: Ocean
+          body: The default position.
+        - title: Image on the left
+          image: img/square.png
+          image-alt: Square
+          image-position: left
+          body: Beside the text.
+---
+
+## Card set
+
+{{< card intro >}}
+
+## Images
+
+{{< card image >}}
+
+## Inline card
+
+```` markdown
+{{{< card title="Hello" body="A card with a **markdown** body." footer="Footer" width="18rem" >}}}
+````
+
+{{< card title="Hello" body="A card with a **markdown** body." footer="Footer" width="18rem" >}}

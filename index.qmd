@@ -1,0 +1,74 @@
+---
+title: quarto-card
+subtitle: "Add cards to Quarto documents"
+format: html
+card:
+  - intro:
+      columns: 3
+      cards:
+        - header: HTML
+          title: Responsive
+          body: Cards wrap to the available width and follow the Bootstrap theme, including **light and dark mode**.
+          variant: primary
+          footer: html, revealjs
+        - header: Typst and Word
+          title: Print ready
+          body: The same card definitions render as grids and tables in **Typst** and **Word**.
+          variant: success
+          outline: true
+          footer: typst, docx
+        - header: Any content
+          title: Quarto inside
+          body: |
+            Lists, tables, callouts, code and images all work in the body.
+
+            - Optional header
+            - Optional image
+            - Optional footer
+          footer: card footer
+---
+
+## Features
+
+- Works in `html`, `revealjs`, `typst` and `docx` (other formats get a plain fallback).
+- Optional header, title, subtitle, body, footer, image and link button.
+- Image on top, bottom, left, right or as an overlay.
+- Variants, outline cards, text alignment, per card width.
+- Card sets with responsive columns. Several sets per page.
+- Follows Bootstrap themes, light/dark mode and the RevealJS theme.
+
+## Install
+
+- Requires Quarto >= 1.5.0
+- In the root of the Quarto project, run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-card
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Define cards in the document YAML, then place them anywhere with the shortcode:
+
+```` markdown
+---
+card:
+  - intro:
+      - title: Hello
+        body: A card with a **markdown** body.
+---
+
+{{{< card intro >}}}
+````
+
+Or define a single card inline:
+
+```` markdown
+{{{< card title="Hello" body="A card with a **markdown** body." footer="Footer" >}}}
+````
+
+{{< card intro >}}
+
+See [Usage](usage.qmd) for all options and examples, and the [Playground](playground.qmd) to try them out.

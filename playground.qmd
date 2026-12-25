@@ -1,0 +1,366 @@
+---
+title: Playground
+subtitle: Try out the extension options interactively
+format:
+  html:
+    page-layout: full
+    toc: false
+execute:
+  echo: false
+  warning: false
+  error: false
+---
+
+<script src="https://cdn.jsdelivr.net/npm/htl@0.3.1/dist/htl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12/dist/inputs.min.js"></script>
+
+<style>
+.pg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.pg-controls,
+.pg-output {
+  min-width: 0;
+}
+
+/* Dark checkboxes and date pickers */
+.quarto-dark .pg-controls {
+  color-scheme: dark;
+}
+
+/* Labels sit above the inputs, so that long option names fit */
+.pg-controls form[class] {
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+}
+
+.pg-controls form[class] label {
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+}
+
+.pg-controls form[class] > label {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0.25rem;
+}
+
+/* Toggles have the checkbox first, then the name */
+.pg-controls form[class*="-toggle"] {
+  flex-flow: row-reverse nowrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.pg-controls form[class*="-toggle"] > label {
+  width: auto;
+  align-self: center;
+  padding: 0;
+}
+
+.pg-controls :is(select, textarea, input:is([type="text"], [type="number"], [type="date"])) {
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-sm);
+  padding: 0.25rem 0.5rem;
+}
+
+.pg-controls :is(select, textarea, input:is([type="text"], [type="number"], [type="date"])):focus {
+  border-color: var(--bs-primary);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.pg-controls :is(input[type="checkbox"], input[type="radio"]) {
+  flex-shrink: 0;
+  accent-color: var(--bs-primary);
+}
+
+.pg-controls input[type="range"] {
+  appearance: none;
+  height: 1rem;
+  background: transparent;
+}
+
+.pg-controls input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-moz-range-track {
+  height: 0.5rem;
+  background: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.25rem;
+  background: var(--bs-primary);
+  border-radius: 1rem;
+}
+
+.pg-controls input[type="range"]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  background: var(--bs-primary);
+  border: 0;
+  border-radius: 1rem;
+}
+
+.pg-controls details {
+  margin-bottom: 1rem;
+}
+
+.pg-controls summary {
+  margin-bottom: 0.5rem;
+  color: var(--bs-body-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#preview-frame {
+  margin: 0 auto 1.5rem;
+}
+
+#preview-frame.preview-dark {
+  --bs-body-bg: #212529;
+  --bs-body-color: #dee2e6;
+  --bs-border-color: #495057;
+  --bs-link-color: #6ea8fe;
+  padding: 1rem;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+}
+
+.snippet {
+  max-height: 20rem;
+  margin-top: 0.75rem;
+  overflow: auto;
+}
+
+@media (min-width: 992px) {
+  .pg-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  /* Stays below the navbar and scrolls on its own */
+  .pg-controls {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+    max-height: calc(100vh - 5.5rem);
+    /* Room for the scrollbar and the outline of the selected input */
+    margin-left: -0.25rem;
+    padding: 0 0.5rem 0.25rem 0.25rem;
+    overflow: auto;
+  }
+}
+</style>
+
+::: {style="display:none"}
+{{< card title="Registers the card stylesheet for the playground" >}}
+:::
+
+::: {.pg-grid}
+::: {.pg-controls}
+```{ojs}
+Inputs = window.Inputs
+```
+
+<details open><summary>Card</summary>
+
+```{ojs}
+viewof header = Inputs.text({label: "header", value: "Featured"})
+viewof title = Inputs.text({label: "title", value: "Card title"})
+viewof subtitle = Inputs.text({label: "subtitle", value: "Card subtitle"})
+viewof body = Inputs.textarea({label: "body", value: "Some quick example text with **markdown**.\n\n- One\n- Two", rows: 5})
+viewof footer = Inputs.text({label: "footer", value: "Last updated 3 mins ago"})
+```
+
+</details>
+
+<details><summary>Image and link</summary>
+
+```{ojs}
+viewof image = Inputs.select(["", "img/sunset.png", "img/forest.png", "img/ocean.png", "img/square.png"], {label: "image", value: "img/ocean.png"})
+viewof imagePosition = Inputs.select(["top", "bottom", "left", "right", "overlay"], {label: "image-position", value: "top"})
+viewof link = Inputs.text({label: "link", value: "https://quarto.org"})
+viewof linkText = Inputs.text({label: "link-text", value: "Go somewhere"})
+```
+
+</details>
+
+<details><summary>Style</summary>
+
+```{ojs}
+viewof variant = Inputs.select(["", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"], {label: "variant", value: ""})
+viewof outline = Inputs.toggle({label: "outline", value: false})
+viewof align = Inputs.select(["", "left", "center", "right"], {label: "align", value: ""})
+viewof cardWidth = Inputs.text({label: "width (per card)", value: "", placeholder: "e.g. 18rem, 50%"})
+viewof cycle = Inputs.toggle({label: "cycle variants across cards", value: false})
+```
+
+</details>
+
+<details open><summary>Set</summary>
+
+```{ojs}
+viewof count = Inputs.range([1, 9], {label: "number of cards", value: 3, step: 1})
+viewof columns = Inputs.range([1, 6], {label: "columns", value: 3, step: 1})
+viewof minWidth = Inputs.text({label: "min-width", value: "16rem"})
+viewof gap = Inputs.text({label: "gap", value: "1rem"})
+viewof equalHeight = Inputs.toggle({label: "equal-height", value: true})
+viewof layout = Inputs.select(["grid", "stack"], {label: "layout", value: "grid"})
+```
+
+</details>
+
+<details open><summary>Preview</summary>
+
+```{ojs}
+viewof frameWidth = Inputs.range([25, 100], {label: "preview width (%)", value: 100, step: 5})
+viewof dark = Inputs.toggle({label: "dark preview", value: false})
+```
+
+</details>
+:::
+
+::: {.pg-output}
+```{ojs}
+//| echo: false
+variants = ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"]
+
+esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+
+// Render markdown to an HTML string; a single paragraph is unwrapped (inline use).
+mdHtml = (text) => {
+  const el = md(Object.assign([text], {raw: [text]}))
+  const html = el.innerHTML.trim()
+  const m = html.match(/^<p>([\s\S]*)<\/p>$/)
+  return m && !m[1].includes("<p>") ? m[1] : html
+}
+
+part = (cls, text) => text ? `<div class="${cls}">${mdHtml(text)}</div>` : ""
+
+cards = Array.from({length: count}, (_, i) => {
+  const n = count > 1 ? ` ${i + 1}` : ""
+  return {
+    header: header ? header + n : "",
+    title: title ? title + n : "",
+    subtitle, body, footer, image, imagePosition,
+    link, linkText: linkText || "Open",
+    variant: cycle ? variants[i % variants.length] : variant,
+    outline, align, width: cardWidth
+  }
+})
+
+cardHtml = (c) => {
+  const classes = ["quarto-card", `quarto-card-img-${c.imagePosition}`]
+  if (c.variant) classes.push(`quarto-card-variant-${c.variant}`)
+  if (c.outline) classes.push("quarto-card-outline")
+  if (c.align) classes.push(`quarto-card-align-${c.align}`)
+  if (!c.image) classes.push("quarto-card-no-img")
+  const img = c.image ? `<img src="${esc(c.image)}" class="quarto-card-img" alt="">` : ""
+  const linkHtml = c.link ? `<div class="quarto-card-links"><a class="quarto-card-link" href="${esc(c.link)}">${esc(c.linkText)}</a></div>` : ""
+  const main = (c.title ? `<div class="quarto-card-title"><strong>${mdHtml(c.title)}</strong></div>` : "")
+    + part("quarto-card-subtitle", c.subtitle) + part("quarto-card-text", c.body) + linkHtml
+  const hasMain = c.title || c.subtitle || c.body || c.link
+  const bodyHtml = hasMain ? `<div class="quarto-card-body">${main}</div>` : ""
+  const header = part("quarto-card-header", c.header)
+  const footer = part("quarto-card-footer", c.footer)
+  let inner
+  if (c.image && c.imagePosition === "overlay") {
+    inner = `${img}<div class="quarto-card-overlay-content">${header}${bodyHtml}${footer}</div>`
+  } else if (c.image && (c.imagePosition === "left" || c.imagePosition === "right")) {
+    inner = `${header}<div class="quarto-card-row"><div class="quarto-card-media">${img}</div>${bodyHtml}</div>${footer}`
+  } else {
+    const media = c.image ? `<div class="quarto-card-media">${img}</div>` : ""
+    inner = c.imagePosition === "bottom"
+      ? `${header}${bodyHtml}${media}${footer}`
+      : `${header}${media}${bodyHtml}${footer}`
+  }
+  const style = c.width ? ` style="width:${esc(c.width)};max-width:100%"` : ""
+  return `<div class="quarto-card-cell${c.width ? " quarto-card-has-width" : ""}"${style}><div class="${classes.join(" ")}">${inner}</div></div>`
+}
+
+preview = {
+  const cols = Math.min(columns, cards.length)
+  const classes = ["quarto-card-set", `quarto-card-layout-${layout}`]
+  if (!equalHeight) classes.push("quarto-card-auto-height")
+  const style = `--quarto-card-columns:${cols};--quarto-card-min-width:${esc(minWidth || "16rem")};--quarto-card-gap:${esc(gap || "1rem")}`
+  const frame = document.createElement("div")
+  frame.id = "preview-frame"
+  frame.className = dark ? "preview-dark" : ""
+  frame.style.width = `${frameWidth}%`
+  frame.innerHTML = `<div class="${classes.join(" ")}" style="${style}">${cards.map(cardHtml).join("")}</div>`
+  return frame
+}
+```
+
+<h2 class="fs-5">Code</h2>
+
+```{ojs}
+//| echo: false
+yamlStr = (s) => JSON.stringify(s)
+
+snippet = {
+  const lines = ["card:", "  - playground:"]
+  lines.push(`      columns: ${columns}`)
+  if (minWidth && minWidth !== "16rem") lines.push(`      min-width: ${yamlStr(minWidth)}`)
+  if (gap && gap !== "1rem") lines.push(`      gap: ${yamlStr(gap)}`)
+  if (!equalHeight) lines.push("      equal-height: false")
+  if (layout !== "grid") lines.push(`      layout: ${layout}`)
+  lines.push("      cards:")
+  cards.forEach((c, i) => {
+    const fields = []
+    const add = (k, v) => { if (v !== "" && v !== undefined && v !== false) fields.push([k, typeof v === "boolean" ? String(v) : yamlStr(v)]) }
+    add("header", c.header); add("title", c.title); add("subtitle", c.subtitle)
+    add("image", c.image)
+    if (c.image && c.imagePosition !== "top") add("image-position", c.imagePosition)
+    add("body", c.body); add("footer", c.footer)
+    add("link", c.link)
+    if (c.link && c.linkText && c.linkText !== "Open") add("link-text", c.linkText)
+    add("variant", c.variant); add("outline", c.outline); add("align", c.align); add("width", c.width)
+    fields.forEach(([k, v], j) => lines.push(`${j === 0 ? "        - " : "          "}${k}: ${v}`))
+  })
+  const text = lines.join("\n") + "\n\n{{< card playground >}}"
+  const pre = document.createElement("pre")
+  pre.className = "snippet"
+  const code = document.createElement("code")
+  code.textContent = text
+  pre.appendChild(code)
+  const button = document.createElement("button")
+  button.className = "btn btn-sm btn-outline-primary"
+  button.textContent = "Copy"
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+      button.textContent = "Copied"
+    } catch (e) {
+      button.textContent = "Copy failed"
+    }
+    setTimeout(() => (button.textContent = "Copy"), 1500)
+  }
+  const wrap = document.createElement("div")
+  wrap.append(button, pre)
+  return wrap
+}
+```
+
+The playground is an experimental mirror of the HTML renderer. Typst and Word output differ, see [Usage](usage.qmd#output-formats).
+:::
+:::

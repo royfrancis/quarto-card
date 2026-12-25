@@ -1,0 +1,256 @@
+---
+title: "Usage"
+card:
+  - basic:
+      - header: Featured
+        title: Card title
+        subtitle: Card subtitle
+        body: Some quick example text to build on the card title.
+        footer: Last updated 3 mins ago
+        link: https://quarto.org
+        link-text: Go somewhere
+  - body-content:
+      - title: Any Quarto content
+        body: |
+          Paragraphs, **formatting**, lists, tables, callouts and shortcodes all work in the body.
+
+          - Item one
+          - Item two
+
+          | Option | Default |
+          |--------|---------|
+          | columns | 3 |
+          | gap | 1rem |
+
+          ::: {.callout-tip}
+          Use `~~~` fences for code blocks in YAML.
+          :::
+
+          ~~~python
+          print("hello")
+          ~~~
+  - images:
+      columns: 2
+      cards:
+        - title: Top
+          image: img/ocean.png
+          image-alt: Ocean
+          body: "`image-position: top` (default)"
+        - title: Bottom
+          image: img/forest.png
+          image-alt: Forest
+          image-position: bottom
+          body: "`image-position: bottom`"
+        - title: Left
+          image: img/square.png
+          image-alt: Square
+          image-position: left
+          body: "`image-position: left`. Collapses to a vertical card when narrow."
+        - title: Right
+          image: img/square.png
+          image-alt: Square
+          image-position: right
+          body: "`image-position: right`"
+  - overlay:
+      - header: Overlay
+        title: Text over the image
+        image: img/sunset.png
+        image-alt: Sunset
+        image-position: overlay
+        body: HTML and RevealJS only. Typst and Word place the image on top.
+  - variants:
+      columns: 4
+      cards:
+        - {title: Primary, body: Body, variant: primary}
+        - {title: Secondary, body: Body, variant: secondary}
+        - {title: Success, body: Body, variant: success}
+        - {title: Danger, body: Body, variant: danger}
+        - {title: Warning, body: Body, variant: warning}
+        - {title: Info, body: Body, variant: info}
+        - {title: Light, body: Body, variant: light}
+        - {title: Dark, body: Body, variant: dark}
+  - outline:
+      columns: 4
+      outline: true
+      variant: primary
+      cards:
+        - {header: Header, title: Outline, body: Set defaults apply to every card., footer: Footer}
+        - {header: Header, title: Danger, body: A card can override the set default., variant: danger, footer: Footer}
+        - {header: Header, title: Filled, body: Back to a filled card., outline: false, footer: Footer}
+  - grid:
+      columns: 3
+      cards:
+        - {title: One, body: Cards share the available width.}
+        - {title: Two, body: "Equal heights by default. This card has more text, and its neighbours stretch to match."}
+        - {title: Three, body: Columns wrap on narrow screens.}
+  - sized:
+      columns: 1
+      cards:
+        - {title: 20rem wide, body: A fixed width card., width: 20rem}
+        - {title: 50% wide, body: A card that is half the width., width: 50%}
+---
+
+## Defining cards
+
+A card set is a list of cards stored under a label in the document YAML. The shortcode takes the label as its argument.
+
+```` markdown
+---
+card:
+  - basic:
+      - header: Featured
+        title: Card title
+        subtitle: Card subtitle
+        body: Some quick example text to build on the card title.
+        footer: Last updated 3 mins ago
+        link: https://quarto.org
+        link-text: Go somewhere
+---
+
+{{{< card basic >}}}
+````
+
+{{< card basic width=22rem >}}
+
+A set can hold any number of cards, and a document can define any number of sets. The same label can be used more than once.
+
+## Inline cards
+
+For a single card, skip the YAML and use kwargs. In this form `width`, `id` and `class` apply to the card, and `\n` in text values becomes a line break.
+
+```` markdown
+{{{< card header="Inline" title="No YAML needed" body="Inline **markdown**." footer="Footer" width="18rem" >}}}
+````
+
+{{< card header="Inline" title="No YAML needed" body="Inline **markdown**." footer="Footer" width="18rem" >}}
+
+Several inline cards can also be passed as JSON with `items`.
+
+```` markdown
+{{{< card items='[{"title":"A","body":"First"},{"title":"B","body":"Second","variant":"info"}]' columns=2 >}}}
+````
+
+{{< card items='[{"title":"A","body":"First"},{"title":"B","body":"Second","variant":"info"}]' columns=2 >}}
+
+## Card body content
+
+The `body` (and every other text field) is parsed as Quarto markdown.
+
+```` markdown
+card:
+  - body-content:
+      - title: Any Quarto content
+        body: |
+          Paragraphs, **formatting**, lists, tables, callouts and shortcodes all work.
+
+          - Item one
+          - Item two
+
+          ~~~python
+          print("hello")
+          ~~~
+````
+
+{{< card body-content >}}
+
+::: {.callout-note}
+In YAML, use `~~~` fences for code blocks. Quarto consumes backtick fences in the document header. Executable code cells do not run inside a card body.
+:::
+
+## Images
+
+`image` adds an image, `image-alt` its description, and `image-position` places it: `top` (default), `bottom`, `left`, `right` or `overlay`.
+
+{{< card images >}}
+
+{{< card overlay width=24rem >}}
+
+## Variants and outline
+
+`variant` is one of `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light` or `dark`. A variant fills the card. Add `outline: true` to only color the border, header and footer.
+
+{{< card variants >}}
+
+Set level `variant`, `outline`, `align` and `image-position` act as defaults. A card can override them.
+
+{{< card outline >}}
+
+## Width and layout
+
+Cards in a set share a responsive grid: at most `columns` per row, never narrower than `min-width`, separated by `gap`. A card `width` is a fixed or relative size such as `20rem`, `300px` or `50%`. A percentage is relative to the card's column.
+
+{{< card grid >}}
+
+{{< card sized >}}
+
+## Options
+
+### Card fields
+
+| Field | Description |
+|-------|-------------|
+| `header` | Optional header text above the card. |
+| `title` | Card title. |
+| `subtitle` | Muted text under the title. |
+| `body` | Card content, any Quarto markdown. |
+| `footer` | Optional footer text. |
+| `image` | Path or URL of an image. |
+| `image-alt` | Alt text of the image. |
+| `image-position` | `top` (default), `bottom`, `left`, `right`, `overlay`. |
+| `link` | URL of a button shown at the end of the body. |
+| `link-text` | Button text. Default `Open`. |
+| `variant` | `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`. |
+| `outline` | `true` for an outline card instead of a filled one. |
+| `align` | Text alignment: `left`, `center`, `right`. |
+| `width` | Width of the card, for example `20rem`, `300px`, `50%`. |
+| `id` | HTML id of the card. |
+| `class` | Extra CSS classes (HTML). |
+
+A card needs at least one of `header`, `title`, `subtitle`, `body`, `footer` or `image`.
+
+### Set options
+
+Set options are shortcode kwargs, or keys next to `cards:` in the YAML entry. Kwargs win over YAML.
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `columns` | `3` | Maximum cards per row (1 to 12). |
+| `min-width` | `16rem` | Smallest card width before wrapping (HTML). |
+| `gap` | `1rem` | Space between cards. |
+| `width` | full width | Width of the whole set, for example `80%`. |
+| `equal-height` | `true` | Cards in a row share the same height (HTML). |
+| `layout` | `grid` | `stack` puts one card per row. |
+| `variant`, `outline`, `align`, `image-position` | none | Defaults for cards that do not set their own. |
+| `id`, `class` | none | HTML id and extra classes of the set. |
+
+The YAML entry for a set is either a list of cards, or a map with a `cards` list and set options:
+
+```` markdown
+card:
+  - grid:
+      columns: 3
+      gap: 1.5rem
+      variant: primary
+      cards:
+        - title: One
+        - title: Two
+````
+
+Lengths accept `px`, `rem`, `em`, `%`, `pt`, `cm`, `mm`, `in`, `vw` and `ch`. A bare number means pixels.
+
+## Output formats
+
+| Feature | HTML | RevealJS | Typst | Word |
+|---------|------|----------|-------|------|
+| Responsive grid | yes | yes | fixed columns | fixed columns |
+| Light/dark and theme colors | yes | RevealJS theme | no | no |
+| Variants and outline | yes | yes | yes | tinted header and border |
+| Image `top`, `bottom`, `left`, `right` | yes | yes | yes | yes |
+| Image `overlay` | yes | yes | placed on top | placed on top |
+| `equal-height`, `class` | yes | yes | ignored | ignored |
+
+Other formats (PDF via LaTeX, Markdown, ...) get a plain version: bold title, content and a rule between cards.
+
+## Playground
+
+Explore every option interactively in the [Playground](playground.qmd).
