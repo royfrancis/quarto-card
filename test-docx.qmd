@@ -1,0 +1,12 @@
+---
+title: "Test: Word"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+format:
+  docx:
+    output-file: test-docx.docx
+---
+
+{{< include _test-body.qmd >}}

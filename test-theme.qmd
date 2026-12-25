@@ -1,0 +1,16 @@
+---
+title: "Test: Another theme pair"
+subtitle: "Cards follow any Bootstrap theme and the light/dark toggle"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+format:
+  html:
+    theme:
+      light: lux
+      dark: solar
+    toc: true
+---
+
+{{< include _test-body.qmd >}}

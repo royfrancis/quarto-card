@@ -1,0 +1,21 @@
+# Card definitions for test-errors.qmd. Most of them are invalid on purpose.
+card:
+  - empty-card:
+      - title: ""
+  - bad-variant:
+      - title: Bad
+        variant: purple
+  - bad-position:
+      - title: Bad
+        image: img/forest.png
+        image-position: middle
+  - bad-width:
+      - title: Bad
+        width: wide
+  - bad-outline:
+      - title: Bad
+        outline: maybe
+  - not-a-list: just text
+  - ok:
+      - title: Still renders
+        body: The valid card after the errors.

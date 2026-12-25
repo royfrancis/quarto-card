@@ -1,0 +1,14 @@
+---
+title: "Test: RevealJS"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+format:
+  revealjs:
+    theme: simple
+    scrollable: true
+    slide-number: true
+---
+
+{{< include _test-body.qmd >}}

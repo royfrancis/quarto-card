@@ -1,0 +1,62 @@
+# minimal
+{{< card minimal >}}
+
+# full
+{{< card full width=60% >}}
+
+# no-header
+{{< card no-header columns=2 >}}
+
+# image-top
+{{< card image-top >}}
+
+# image-bottom
+{{< card image-bottom >}}
+
+# image-left
+{{< card image-left >}}
+
+# image-right
+{{< card image-right >}}
+
+# image-overlay
+{{< card image-overlay >}}
+
+# variants
+{{< card variants >}}
+
+# outline
+{{< card outline >}}
+
+# defaults
+{{< card defaults >}}
+
+# align
+{{< card align >}}
+
+# widths
+{{< card widths >}}
+
+# grid
+{{< card grid >}}
+
+# auto-height
+{{< card auto-height >}}
+
+# stack
+{{< card stack >}}
+
+# custom
+{{< card custom >}}
+
+# variants-kwargs
+{{< card variants columns=2 gap=0.5rem width=80% >}}
+
+# inline-single
+{{< card header="Inline" title="Every kwarg" subtitle="One card, no metadata" body="Inline **markdown**.\n\n- one\n- two" footer="Footer" image="img/forest.png" image-alt="Forest" image-position="top" link="https://quarto.org" link-text="Go" variant="info" outline=false align="center" width="20rem" id="inline-card" class="shadow-sm" >}}
+
+# inline-items
+{{< card items='[{"title":"A","body":"First","variant":"primary"},{"title":"B","body":"Second","variant":"danger","outline":true},{"title":"C","body":"Third"}]' columns=3 gap=1.5rem min-width=10rem >}}
+
+# label-kwarg
+{{< card label=minimal >}}

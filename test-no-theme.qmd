@@ -1,0 +1,14 @@
+---
+title: "Test: No theme"
+subtitle: "theme: none falls back to neutral colors"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+brand: false
+format:
+  html:
+    theme: none
+---
+
+{{< include _test-body.qmd >}}

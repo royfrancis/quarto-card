@@ -1,0 +1,74 @@
+---
+title: "Test: Errors"
+subtitle: "Invalid input renders an error block and never aborts the render"
+metadata-files:
+  - _test-errors.yml
+shortcodes:
+  - _test-show.lua
+test-calls: _test-errors-calls.txt
+test-cards: _test-errors.yml
+---
+
+## Missing label
+
+{{< show missing-label >}}
+
+## Invalid label
+
+{{< show invalid-label >}}
+
+## No arguments
+
+{{< show no-arguments >}}
+
+## Empty card
+
+{{< show empty-card >}}
+
+## Bad variant
+
+{{< show bad-variant >}}
+
+## Bad image position
+
+{{< show bad-position >}}
+
+## Bad width
+
+{{< show bad-width >}}
+
+## Bad outline
+
+{{< show bad-outline >}}
+
+## Entry is not a list
+
+{{< show not-a-list >}}
+
+## Bad columns
+
+{{< show bad-columns >}}
+
+## Bad layout
+
+{{< show bad-layout >}}
+
+## Bad JSON
+
+{{< show bad-json >}}
+
+## Items that are not JSON
+
+{{< show not-json >}}
+
+## Items and kwargs together
+
+{{< show items-and-kwargs >}}
+
+## Label and positional together
+
+{{< show label-and-positional >}}
+
+## Still works
+
+{{< show still-works >}}

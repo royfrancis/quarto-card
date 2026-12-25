@@ -1,0 +1,159 @@
+# Shared card definitions for all test documents (loaded with metadata-files).
+card:
+  - minimal:
+      - title: Minimal card
+        body: Just a title and a body.
+
+  - full:
+      - header: Featured
+        title: Everything at once
+        subtitle: Header, title, subtitle, image, body, footer and link
+        image: img/sunset.png
+        image-alt: A sunset gradient
+        body: |
+          The body accepts **any Quarto content**: *emphasis*, `code`, [links](https://quarto.org), lists, tables, callouts, and shortcodes such as the title of this page: {{< meta title >}}.
+
+          - First item
+          - Second item
+
+          | Column A | Column B |
+          |----------|----------|
+          | 1        | 2        |
+          | 3        | 4        |
+
+          ::: {.callout-note}
+          A callout inside a card.
+          :::
+
+          ~~~r
+          x <- c(1, 2, 3)
+          mean(x)
+          ~~~
+        footer: Updated just now
+        link: https://quarto.org
+        link-text: Read the docs
+
+  - no-header:
+      - title: No header
+        body: The header is optional. This card has none.
+      - body: A card with only a body.
+      - header: Only a header
+      - footer: Only a footer
+
+  - image-top:
+      - title: Image on top
+        image: img/ocean.png
+        image-alt: Ocean
+        image-position: top
+        body: This is the default position, like Bootstrap's `card-img-top`.
+
+  - image-bottom:
+      - title: Image at the bottom
+        image: img/forest.png
+        image-alt: Forest
+        image-position: bottom
+        body: The image follows the body and sits above the footer.
+        footer: Footer after the image
+
+  - image-left:
+      - title: Image on the left
+        image: img/square.png
+        image-alt: Square gradient
+        image-position: left
+        body: A horizontal card. It collapses to a vertical card when narrow (HTML). Typst and Word place the image on top.
+
+  - image-right:
+      - title: Image on the right
+        image: img/square.png
+        image-alt: Square gradient
+        image-position: right
+        body: A horizontal card with the image on the right.
+
+  - image-overlay:
+      - header: Overlay
+        title: Text over the image
+        subtitle: Overlay cards are an HTML feature
+        image: img/sunset.png
+        image-alt: Sunset
+        image-position: overlay
+        body: Typst and Word place the image on top instead.
+        footer: Footer
+
+  - variants:
+      columns: 4
+      cards:
+        - {header: primary, title: Primary, body: Card body, variant: primary}
+        - {header: secondary, title: Secondary, body: Card body, variant: secondary}
+        - {header: success, title: Success, body: Card body, variant: success}
+        - {header: danger, title: Danger, body: Card body, variant: danger}
+        - {header: warning, title: Warning, body: Card body, variant: warning}
+        - {header: info, title: Info, body: Card body, variant: info}
+        - {header: light, title: Light, body: Card body, variant: light}
+        - {header: dark, title: Dark, body: Card body, variant: dark}
+
+  - outline:
+      columns: 4
+      outline: true
+      cards:
+        - {header: primary, title: Primary, body: Outline card, variant: primary, footer: Footer}
+        - {header: secondary, title: Secondary, body: Outline card, variant: secondary, footer: Footer}
+        - {header: success, title: Success, body: Outline card, variant: success, footer: Footer}
+        - {header: danger, title: Danger, body: Outline card, variant: danger, footer: Footer}
+        - {header: warning, title: Warning, body: Outline card, variant: warning, footer: Footer}
+        - {header: info, title: Info, body: Outline card, variant: info, footer: Footer}
+        - {header: light, title: Light, body: Outline card, variant: light, footer: Footer}
+        - {header: dark, title: Dark, body: Outline card, variant: dark, footer: Footer}
+
+  - defaults:
+      variant: success
+      outline: true
+      align: center
+      cards:
+        - {title: Inherits the set defaults, body: "Variant, outline and align come from the set."}
+        - {title: Overrides variant, body: This card sets its own variant., variant: danger}
+        - {title: Overrides outline, body: This card is filled., outline: false}
+
+  - align:
+      - {title: Left, body: Text is left aligned., align: left}
+      - {title: Center, body: Text is centered., align: center}
+      - {title: Right, body: Text is right aligned., align: right}
+
+  - widths:
+      columns: 1
+      gap: 1rem
+      cards:
+        - {title: 12rem, body: Width in rem., width: 12rem}
+        - {title: 200px, body: Width in pixels., width: 200px}
+        - {title: 40%, body: Width as a percentage., width: 40%}
+        - {title: Auto, body: No width set.}
+
+  - grid:
+      columns: 3
+      gap: 2rem
+      min-width: 14rem
+      cards:
+        - {title: One, body: Three columns with a wide gap., image: "img/forest.png", footer: Short}
+        - {title: Two, body: "Equal heights by default. This card has a lot more text than its neighbours so that the stretching of the other cards is easy to see when rendered. Lorem ipsum dolor sit amet, consectetur adipiscing elit.", footer: Long}
+        - {title: Three, body: Short body.}
+        - {title: Four, body: Wraps to the next row.}
+        - {title: Five, body: Wraps to the next row.}
+
+  - auto-height:
+      columns: 2
+      equal-height: false
+      cards:
+        - {title: Short, body: Heights follow their content when equal-height is false.}
+        - {title: Long, body: "This one has much more text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."}
+
+  - stack:
+      layout: stack
+      width: 70%
+      cards:
+        - {title: Stacked one, body: One card per row regardless of columns.}
+        - {title: Stacked two, body: The set is 70% wide.}
+
+  - custom:
+      id: custom-set
+      class: my-set
+      cards:
+        - {title: Custom id and class, body: The card has its own id and class., id: custom-card, class: shadow-sm my-card}

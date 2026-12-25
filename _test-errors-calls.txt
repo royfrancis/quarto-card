@@ -1,0 +1,47 @@
+# missing-label
+{{< card missing-label >}}
+
+# invalid-label
+{{< card "bad label!" >}}
+
+# no-arguments
+{{< card >}}
+
+# empty-card
+{{< card empty-card >}}
+
+# bad-variant
+{{< card bad-variant >}}
+
+# bad-position
+{{< card bad-position >}}
+
+# bad-width
+{{< card bad-width >}}
+
+# bad-outline
+{{< card bad-outline >}}
+
+# not-a-list
+{{< card not-a-list >}}
+
+# bad-columns
+{{< card ok columns=99 >}}
+
+# bad-layout
+{{< card ok layout=diagonal >}}
+
+# bad-json
+{{< card items='[oops]' >}}
+
+# not-json
+{{< card items='not json' >}}
+
+# items-and-kwargs
+{{< card title="x" items='[{"title":"A"}]' >}}
+
+# label-and-positional
+{{< card ok label=ok >}}
+
+# still-works
+{{< card ok >}}

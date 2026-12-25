@@ -1,0 +1,75 @@
+## Minimal
+
+{{< show minimal >}}
+
+## Full card
+
+{{< show full >}}
+
+## Optional parts
+
+{{< show no-header >}}
+
+## Image positions
+
+{{< show image-top >}}
+
+{{< show image-bottom >}}
+
+{{< show image-left >}}
+
+{{< show image-right >}}
+
+{{< show image-overlay >}}
+
+## Variants
+
+{{< show variants >}}
+
+## Outline
+
+{{< show outline >}}
+
+## Set defaults
+
+{{< show defaults >}}
+
+## Alignment
+
+{{< show align >}}
+
+## Widths
+
+{{< show widths >}}
+
+## Grid
+
+{{< show grid >}}
+
+## Auto height
+
+{{< show auto-height >}}
+
+## Stack
+
+{{< show stack >}}
+
+## Custom id and class
+
+{{< show custom >}}
+
+## Kwargs overriding metadata
+
+{{< show variants-kwargs >}}
+
+## Inline single card
+
+{{< show inline-single >}}
+
+## Inline items
+
+{{< show inline-items >}}
+
+## Label kwarg
+
+{{< show label-kwarg >}}

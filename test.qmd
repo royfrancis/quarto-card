@@ -1,0 +1,16 @@
+---
+title: "Test: HTML"
+subtitle: "Every card argument in HTML, with a light and dark theme"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+---
+
+{{< include _test-body.qmd >}}

@@ -1,0 +1,12 @@
+---
+title: "Test: Typst"
+metadata-files:
+  - _test-cards.yml
+shortcodes:
+  - _test-show.lua
+format:
+  typst:
+    output-file: test-typst.pdf
+---
+
+{{< include _test-body.qmd >}}
